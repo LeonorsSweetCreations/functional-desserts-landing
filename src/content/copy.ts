@@ -6,7 +6,7 @@
  * states an outcome for the student, British spelling.
  */
 
-import { LAUNCH_DATE_TEXT, LAUNCH_MONTH, LINKS, PRICING, formatEur, formatInstallment, pricingFor, type LaunchState } from "@/config/site";
+import { LINKS, PRICING, formatEur, formatInstallment, pricingFor, type LaunchState } from "@/config/site";
 
 /**
  * Price strings for the current state. `launchPrice` comes from the launch state resolved on the
@@ -28,13 +28,12 @@ export function priceStrings(launchPrice: boolean) {
 }
 
 /**
- * "Doors open ..." sentences, driven by NEXT_PUBLIC_LAUNCH_DATE (Leonor, 2026-10-20).
- * month: "Doors open in December" (hero, sticky bar). date: "Doors open on 1 December 2026" where
- * the countdown lives (price card), falling back to the month sentence while no date is set.
+ * Waiting list wording (Leonor, 2026-12-02): no opening month anywhere on the page.
+ * sentence: hero note and price card. short: mobile sticky bar.
  */
-export const doorsOpen = {
-  month: `Doors open in ${LAUNCH_MONTH}`,
-  date: LAUNCH_DATE_TEXT ? `Doors open on ${LAUNCH_DATE_TEXT}` : `Doors open in ${LAUNCH_MONTH}`,
+export const doorsReopen = {
+  sentence: "Doors reopen in 2027. Join the waiting list to get first access and the launch price.",
+  short: "Doors reopen in 2027.",
 } as const;
 
 export const meta = {
@@ -72,7 +71,7 @@ export const hero = {
   ctaOpen: "Join the program",
   secondaryCta: "See what you will learn",
   proofs: ["30+ video lessons", "Monthly live sessions", `${PRICING.guaranteeDays}-day money-back guarantee`],
-  waitlistNote: `${doorsOpen.month}. Join the waiting list and you will be the first to know when they open, with the launch price.`,
+  waitlistNote: doorsReopen.sentence,
   videoPlaceholder: "A short welcome video from Leonor will play here.",
   mediaTag: "Gluten-free · Dairy-free · Refined-sugar-free",
   mediaAlt: "Leonor holding a raspberry cake made without gluten, dairy or refined sugar",
@@ -393,7 +392,7 @@ export const pricing = {
   ctaOpen: "Join the program",
   ctaWaitlist: "Join the waiting list",
   closedTitle: "Doors are closed right now",
-  closedText: `${doorsOpen.date}. Join the waiting list and you get first access and the launch price before anyone else.`,
+  closedText: doorsReopen.sentence,
   guaranteeTitle: `${PRICING.guaranteeDays}-day money-back guarantee`,
   guaranteeText: `Try the program for ${PRICING.guaranteeDays} days. If it is not what you need, write to ${LINKS.supportEmail} and you get a full refund.`,
   secure: "Secure checkout. Prices in euros, VAT included where applicable.",
@@ -504,8 +503,8 @@ export const forms = {
 export const sticky = {
   waitlist: "Join the waiting list",
   open: "Join the program",
-  /** Only text in the bar while doors are closed (no amounts before launch). Follows the launch date. */
-  closedNote: doorsOpen.month,
+  /** Only text in the bar while doors are closed (no amounts before launch, no opening month). */
+  closedNote: doorsReopen.short,
   regularPriceLabel: "Regular price",
   /** "€299 or 4 x €87.50" (regular) or, with the launch price active, the launch values. */
   priceNote: (launchPrice: boolean) => {
