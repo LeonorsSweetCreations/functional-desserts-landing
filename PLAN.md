@@ -120,6 +120,7 @@ NEXT_PUBLIC_META_PIXEL_ID=
 - [x] Rules stored in `docs/regras-de-seguranca.md`, linked from `AGENTS.md` and `CLAUDE.md`
 - [x] Review done and recorded in `SECURITY.md` (2026-10-12): server-only modules, strict validation, uniform API responses, grants + RLS, CSP and security headers, tracking id validation, Vercel guard for the local fallback
 - [ ] Phase 3 checklist in `SECURITY.md` completed before go-live
+- [x] Next.js updated from 16.4.0 to 16.4.5 (Leonor, 2026-12-02, branch `fix/nextjs-security`). `next build` stopped with a known vulnerability warning and `pnpm audit` listed ten Next.js advisories, among them GHSA-2464-fhr4-w9xw and GHSA-673q-mjm6-r5xr (critical, remote code execution; the second one hits `use cache`, used in `src/lib/launch.ts`) and GHSA-p3m5-59mp-jv5r (high), all fixed in 16.4.1, plus seven moderate ones fixed in 16.4.5 (official advisories of vercel/next.js). Patch release only: `package.json` and `pnpm-lock.yaml` changed, no code. `eslint-config-next` stays at 16.4.0. After the update `pnpm audit` shows no Next.js advisory; lint and build clean, the build warning is gone locally and on Vercel. Still open: `zod` below 4.6.6 (GHSA-mrhx-c7xc-m3w5, high, separate branch) and the dev tool advisories `cross-spawn` and `minimatch`
 
 ## Phase 2: GitHub (only after Leonor approves phase 1)
 
